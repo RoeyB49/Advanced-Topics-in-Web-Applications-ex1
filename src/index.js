@@ -3,14 +3,15 @@ const app = express();
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 dotenv.config({ path: ".env.dev" });
+const postRoutes = require("./routes/postRoutes");
 
 const intApp = () => {
   const promise = new Promise((resolve, reject) => {
     app.use(express.urlencoded({ extended: false }));
     app.use(express.json());
 
-    // Routes will be added here
-    // app.use("/post", postRoutes);
+    // Routes
+    app.use("/post", postRoutes);
     // app.use("/comment", commentRoutes);
 
     const dbUri = process.env.MONGODB_URI;
