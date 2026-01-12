@@ -1,6 +1,19 @@
 // commentsController.js
 const Comment = require("../models/comments_model");
 
+const getAllComments = async (req, res) => {
+  try {
+    const filter = {};
+    if (req.query.postId) {
+      filter.postId = req.query.postId;
+    }
+    const comments = await Comment.find(filter);
+    res.json(comments);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 const getCommentsByPostId = async (req, res) => {
   try {
     const comments = await Comment.find({ postId: req.params.postId });
@@ -9,18 +22,6 @@ const getCommentsByPostId = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-// commentsController.js
-// const getCommentsByPostId = async (req, res) => {
-//   try {
-//     const comments = await Comment.find({ postId: req.params.postId });
-//     if (!comments.length) {
-//       return res.status(404).send("No comments found for this post.");
-//     }
-//     res.json(comments);
-//   } catch (error) {
-//     res.status(500).send(error.message);
-//   }
-// };
 
 const createComment = async (req, res) => {
   const comment = new Comment({
@@ -78,6 +79,7 @@ const deleteComment = async (req, res) => {
 };
 
 module.exports = {
+  getAllComments,
   getCommentsByPostId,
   deleteComment,
   updateComment,

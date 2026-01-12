@@ -1,15 +1,3 @@
-// const mongoose = require("mongoose");
-
-// const PostSchema = new mongoose.Schema(
-//   {
-//     title: { type: String, required: true },
-//     content: { type: String, required: true },
-//     sender: { type: String, required: true },
-//   },
-//   { timestamps: true }
-// );
-
-// module.exports = mongoose.model("Post", PostSchema);
 const postModel = require("../models/posts_model");
 const getAllPosts = async (req, res) => {
   const senderFilter = req.query.sender;
@@ -26,7 +14,7 @@ const getAllPosts = async (req, res) => {
   }
 };
 const createPost = async (req, res) => {
-  const post = req.body; //this is an object and not a string, we can stringfy it
+  const post = req.body; 
   try {
     const newPost = await postModel.create(post); //this create func is a-sync which means we will reach the res.send line before that the post was even create which is not good, thats why we'll use async await which returns a promeise.
     res.status(201).send(newPost);
@@ -83,4 +71,4 @@ module.exports = {
   getAllPosts,
   createPost,
   deletePost,
-}; //to use those functions we'll need to use the "require" to receive this object.
+}; 

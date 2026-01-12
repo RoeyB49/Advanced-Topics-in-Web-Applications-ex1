@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const Post = require("../controllers/post_controller"); //importing the functions from post.js
+const Post = require("../controllers/post_controller"); 
 
 router.get("/", Post.getAllPosts);
 router.get("/:id", Post.getPostById);

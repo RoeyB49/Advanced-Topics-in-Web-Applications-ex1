@@ -7,7 +7,7 @@
 GET http://localhost:3000/post 
 ###
 //Get post by id
-GET http://localhost:3000/post/6964ae2838d509369b9bd628
+GET http://localhost:3000/post/6964b4d7c93d98a1cfeb10d2
 
 
 ###
@@ -31,7 +31,7 @@ Content-Type: application/json
 
 ###
 //Update post by id
-PUT http://localhost:3000/post/6964ae9738d509369b9bd631
+PUT http://localhost:3000/post/6964b4d7c93d98a1cfeb10d2
 Content-Type: application/json
 
 {
@@ -41,7 +41,7 @@ Content-Type: application/json
 ###
 
 ###
-DELETE http://localhost:3000/post/6964ae9738d509369b9bd631
+DELETE http://localhost:3000/post/6964b4d7c93d98a1cfeb10d2
 
 //Comments API
 ###
@@ -63,7 +63,7 @@ GET  http://localhost:3000/comment?postId=6964ae9738d509369b9bd631
 ###
 
 # Update a comment
-PUT http://localhost:3000/comment/6964b04a38d509369b9bd651
+PUT http://localhost:3000/comment/6964b4f6c93d98a1cfeb10db
 Content-Type: application/json
 
 {
@@ -73,9 +73,9 @@ Content-Type: application/json
 ###
 
 # Delete a comment
-DELETE http://localhost:3000/comment/6964b04a38d509369b9bd651
+DELETE http://localhost:3000/comment/6964b4f6c93d98a1cfeb10db
 ###
 
 # Get a single comment
-GET http://localhost:3000/comment/6964b04a38d509369b9bd651
+GET http://localhost:3000/comment/6964b4f6c93d98a1cfeb10db
 ###
