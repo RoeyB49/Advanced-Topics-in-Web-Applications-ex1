@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 dotenv.config({ path: ".env.dev" });
 const postRoutes = require("./routes/postRoutes");
+const commentRoutes = require("./routes/commentRoutes");
 
 const intApp = () => {
   const promise = new Promise((resolve, reject) => {
@@ -12,7 +13,7 @@ const intApp = () => {
 
     // Routes
     app.use("/post", postRoutes);
-    // app.use("/comment", commentRoutes);
+    app.use("/comment", commentRoutes);
 
     const dbUri = process.env.MONGODB_URI;
     if (!dbUri) {
