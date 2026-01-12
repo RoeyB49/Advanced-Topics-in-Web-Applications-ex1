@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const postController = require("../controllers/postController");
+const { validatePost } = require("../middleware/validation");
 
 /**
  * GET /post - Get all posts or filter by sender
@@ -17,13 +18,13 @@ router.get("/:id", postController.getById.bind(postController));
  * POST /post - Create a new post
  * Body: { title, content, sender }
  */
-router.post("/", postController.post.bind(postController));
+router.post("/", validatePost, postController.post.bind(postController));
 
 /**
  * PUT /post/:id - Update a post
  * Body: { title, content, sender }
  */
-router.put("/:id", postController.put.bind(postController));
+router.put("/:id", validatePost, postController.put.bind(postController));
 
 /**
  * DELETE /post/:id - Delete a post

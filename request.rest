@@ -1,0 +1,142 @@
+### ====================
+### POST API ENDPOINTS
+### ====================
+
+### 1. Add a New Post
+POST http://localhost:3000/post
+Content-Type: application/json
+
+{
+  "title": "My First Post",
+  "content": "This is the content of my first post",
+  "sender": "user123"
+}
+
+### 2. Get All Posts
+GET http://localhost:3000/post
+
+### 3. Get Post by ID
+GET http://localhost:3000/post/PUT_POST_ID_HERE
+
+### 4. Get Posts by Sender
+GET http://localhost:3000/post?sender=user123
+
+### 5. Update a Post (PUT)
+PUT http://localhost:3000/post/PUT_POST_ID_HERE
+Content-Type: application/json
+
+{
+  "title": "Updated Post Title",
+  "content": "This is the updated content",
+  "sender": "user123"
+}
+
+### Delete a Post (Extra - not required but included for full CRUD)
+DELETE http://localhost:3000/post/PUT_POST_ID_HERE
+
+
+### ========================
+### COMMENT API ENDPOINTS
+### ========================
+
+### 1. Create a New Comment
+POST http://localhost:3000/comment
+Content-Type: application/json
+
+{
+  "content": "This is a great post!",
+  "postId": "PUT_POST_ID_HERE",
+  "sender": "user456"
+}
+
+### 2. Get All Comments
+GET http://localhost:3000/comment
+
+### 3. Get Comment by ID
+GET http://localhost:3000/comment/PUT_COMMENT_ID_HERE
+
+### 4. Get Comments by Post ID
+GET http://localhost:3000/comment?postId=PUT_POST_ID_HERE
+
+### 5. Update a Comment (PUT)
+PUT http://localhost:3000/comment/PUT_COMMENT_ID_HERE
+Content-Type: application/json
+
+{
+  "content": "Updated comment content",
+  "postId": "PUT_POST_ID_HERE",
+  "sender": "user456"
+}
+
+### 6. Delete a Comment
+DELETE http://localhost:3000/comment/PUT_COMMENT_ID_HERE
+
+
+### ========================
+### SAMPLE WORKFLOW
+### ========================
+
+### Step 1: Create a post
+POST http://localhost:3000/post
+Content-Type: application/json
+
+{
+  "title": "Introduction to Node.js",
+  "content": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine",
+  "sender": "john_doe"
+}
+
+### Step 2: Create another post
+POST http://localhost:3000/post
+Content-Type: application/json
+
+{
+  "title": "Understanding REST APIs",
+  "content": "REST is an architectural style for designing networked applications",
+  "sender": "jane_smith"
+}
+
+### Step 3: Get all posts
+GET http://localhost:3000/post
+
+### Step 4: Get posts by specific sender
+GET http://localhost:3000/post?sender=john_doe
+
+### Step 5: Add a comment to a post (replace POST_ID with actual ID from Step 1 response)
+POST http://localhost:3000/comment
+Content-Type: application/json
+
+{
+  "content": "Very informative article!",
+  "postId": "REPLACE_WITH_ACTUAL_POST_ID",
+  "sender": "alice_wonder"
+}
+
+### Step 6: Add another comment to the same post
+POST http://localhost:3000/comment
+Content-Type: application/json
+
+{
+  "content": "Thanks for sharing this!",
+  "postId": "REPLACE_WITH_ACTUAL_POST_ID",
+  "sender": "bob_builder"
+}
+
+### Step 7: Get all comments for a specific post
+GET http://localhost:3000/comment?postId=REPLACE_WITH_ACTUAL_POST_ID
+
+### Step 8: Get all comments
+GET http://localhost:3000/comment
+
+### Step 9: Update a comment (replace COMMENT_ID with actual ID)
+PUT http://localhost:3000/comment/REPLACE_WITH_ACTUAL_COMMENT_ID
+Content-Type: application/json
+
+{
+  "content": "Updated: Very informative and well-written article!",
+  "postId": "REPLACE_WITH_ACTUAL_POST_ID",
+  "sender": "alice_wonder"
+}
+
+### Step 10: Delete a comment
+DELETE http://localhost:3000/comment/REPLACE_WITH_ACTUAL_COMMENT_ID
